@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.28.0.schema.json
+PackageIdentifier: PixCZ.GamersEqualizer
+PackageVersion: 0.4.9
+ReleaseDate: 2026-12-23
+MinimumOSVersion: 10.0.17134.0
+InstallerType: zip
+NestedInstallerType: exe
+NestedInstallerFiles:
+  - RelativeFilePath: GamersEqualizer-0.4.9-x64\gamersequalizer.exe
+Scope: machine
+InstallModes:
+  - interactive
+  - silent
+  - silentWithProgress
+InstallerSwitches:
+  Silent: --install --silent
+  SilentWithProgress: --install --silent
+  Interactive: --install
+# The exe asks for administrator rights itself (one UAC prompt for the elevated installer).
+ElevationRequirement: elevatesSelf
+UpgradeBehavior: install
+ProductCode: GamersEqualizer
+AppsAndFeaturesEntries:
+  - DisplayName: GamersEqualizer
+    Publisher: Jiri Nemec
+    ProductCode: GamersEqualizer
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://github.com/PixCZ/GamersEqualizer/releases/download/0.4.9/GamersEqualizer-0.4.9-x64.zip
+    InstallerSha256: 26BA937907DA7327EAC92FB3B4AABF82F62BB9864B306634B6684EBADAEC0AA7
+ManifestType: installer
+ManifestVersion: 1.28.0
